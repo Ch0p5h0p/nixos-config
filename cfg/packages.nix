@@ -1,220 +1,218 @@
 { pkgs, inputs, ... }:
 
 let
-  inherit (pkgs) lib;
-
-  # Return a package if it exists in nixpkgs.
-  # Missing attributes are skipped for now.
-  get = name: lib.attrByPath (lib.splitString "." name) null pkgs;
-
-  resolve = names: builtins.filter (pkg: pkg != null) (map get names);
-
   # Languages and toolchains
-  languages = resolve [
-    "gcc"
-    "clang"
-    "rustup"
-    "jdk11"
-    "jdk21"
-    "jdk25"
-    "python3"
-    "opam"
-    "mingw_w64"
-    "openjdk"
+  languages = with pkgs; [
+    gcc
+    clang
+    rustup
+    jdk11
+    jdk21
+    jdk25
+    python3
+    opam
+    mingw_w64
   ];
 
   # Development tools
-  development = resolve [
-    "git"
-    "gnumake"
-    "cmake"
-    "nasm"
-    "evcxr"
-    "nixd"
-    "nixfmt"
-    "rustfmt"
-    "rust-analyzer"
-    "clang-tools"
-    "gdb"
-    "gef"
-    "gradle"
-    "github-cli"
-    "prettier"
-    "valgrind"
-    "strace"
-    "ltrace"
-    "lazygit"
-    "vineflower"
-    "spirv-cross"
-    "sqlite"
+  development = with pkgs; [
+    git
+    gnumake
+    cmake
+    nasm
+    evcxr
+    nixd
+    nixfmt
+    rustfmt
+    rust-analyzer
+    clang-tools
+    gdb
+    gradle
+    github-cli
+    prettier
+    valgrind
+    strace
+    ltrace
+    lazygit
+    vineflower
+    spirv-cross
+    sqlite
+    gef
   ];
 
   # Editors
-  editors = resolve [
-    "neovim"
-    "emacs"
-    "zed-editor-fhs"
-    "vim"
+  editors = with pkgs; [
+    neovim
+    emacs
+    vim
+    zed-editor-fhs
   ];
 
   # Creative applications
-  creative = resolve [
-    "aseprite"
-    "audacity"
-    "gimp"
-    "inkscape"
-    "kicad"
-    "krita"
-    "libreoffice"
-    "musescore"
-    "tiled"
-    "vectorcraft"
+  creative = with pkgs; [
+    aseprite
+    audacity
+    gimp
+    inkscape
+    kicad
+    krita
+    libreoffice
+    musescore
+    tiled
   ];
 
   # Desktop and shell
-  desktop = resolve [
-    "kitty"
-    "fish"
-    "starship"
-    "niri"
-    "fuzzel"
-    "xwayland-satellite"
-    "wl-clipboard"
-    "brightnessctl"
-    "qt6ct"
-    "kvantum"
-    "dolphin"
-    "loupe"
-    "fuzzel"
-    "otter-launcher"
-    "quickshell"
-    "wayland"
-    "xdg-desktop-portal-gnome"
-    "polkit-kde-agent"
-    "adwaita-icon-theme"
-    "catppuccin-gtk"
+  desktop = with pkgs; [
+    kitty
+    fish
+    starship
+    niri
+    fuzzel
+    xwayland-satellite
+    wl-clipboard
+    brightnessctl
+    qt6ct
+    kdePackages.qtstyleplugin-kvantum
+    kdePackages.dolphin
+    loupe
+    otter-launcher
+    quickshell
+    polkit-kde-agent
+    adwaita-icon-theme
+    catppuccin-gtk
+    gtk-layer-shell
+    layer-shell-qt
+    xdg-desktop-portal-gnome
   ];
 
   # Audio
-  audio = resolve [
-    "pipewire"
-    "wireplumber"
-    "pavucontrol"
-    "qpwgraph"
-    "easyeffects"
-    "calf"
-    "cava"
-    "lsp-plugins"
-    "supercollider"
-    "surge-XT"
-    "rakarrack-plus"
-    "vmpk"
-    "flite"
-    "gst_all_1.gst-plugins-bad"
-    "gst_all_1.gst-libav"
+  audio = with pkgs; [
+    pipewire
+    wireplumber
+    pavucontrol
+    qpwgraph
+    easyeffects
+    calf
+    cava
+    lsp-plugins
+    supercollider
+    surge-XT
+    vmpk
+    flite
+    rakarrack-plus
+    gst_all_1.gst-libav
+    gst_all_1.gst-plugins-bad
   ];
 
-  # Games and emulation
-  gaming = resolve [
-    "steam"
-    "prismlauncher"
-    "gamescope"
-    "protonup-qt"
-    "dolphin-emu"
-    "mgba"
-    "azahar"
-    "pico-8"
-    "olympus"
-    "dusklight"
-    "deadlock-modmanager"
-    "r2modman"
-    "pince"
+  # Gaming
+  gaming = with pkgs; [
+    steam
+    prismlauncher
+    gamescope
+    protonup-qt
+    olympus
+    dusklight
+    deadlock-modmanager
+    r2modman
+    pince
+    pico-8
+  ];
+
+  # Emulation
+  emulation = with pkgs; [
+    dolphin-emu
+    mgba
+    azahar
   ];
 
   # Internet and communication
-  internet = resolve [
-    "firefox"
-    "discord"
-    "vesktop"
-    "spotify"
-    "tailscale"
-    "protonvpn-gui"
-    "onepassword-gui"
+  internet = with pkgs; [
+    firefox
+    discord
+    vesktop
+    spotify
+    tailscale
+    protonvpn-gui
+    _1password-gui
   ];
 
-  # Networking and system utilities
-  system = resolve [
-    "networkmanager"
-    "bluez"
-    "bluez-tools"
-    "dnsmasq"
-    "docker"
-    "flatpak"
-    "qemu"
-    "virt-manager"
-    "gparted"
-    "dosfstools"
-    "efibootmgr"
-    "grub2"
-    "os-prober"
-    "nmap"
-    "arp-scan"
-    "dsniff"
-    "wireshark"
-    "termshark"
-    "ethtool"
-    "iw"
-    "wpa_supplicant"
-    "ufw"
-    "zram-generator"
-    "amd-ucode"
-    "arch-audit"
+  # Networking
+  networking = with pkgs; [
+    networkmanager
+    bluez
+    bluez-tools
+    dnsmasq
+    nmap
+    arp-scan
+    dsniff
+    wireshark
+    termshark
+    ethtool
+    iw
+    wpa_supplicant
+    ufw
+    wget
+    speedtest-cli
+  ];
+
+  # System utilities
+  system = with pkgs; [
+    docker
+    flatpak
+    qemu
+    virt-manager
+    gparted
+    dosfstools
+    efibootmgr
+    grub2
+    os-prober
+    zram-generator
+    amd-ucode
+    kbd
+    man-db
+    man-pages
+    sudo
+    reflector
   ];
 
   # General utilities
-  utilities = resolve [
-    "bat"
-    "bottom"
-    "btop"
-    "fastfetch"
-    "fd"
-    "fzf"
-    "jq"
-    "lsd"
-    "zoxide"
-    "zellij"
-    "tmux"
-    "ranger"
-    "tree"
-    "tldr"
-    "zip"
-    "unzip"
-    "wget"
-    "file"
-    "less"
-    "man-db"
-    "man-pages"
-    "lynx"
-    "w3m"
-    "mpv"
-    "vlc"
-    "fastfetch"
-    "pstree"
-    "reptyr"
-    "smem"
-    "speedtest-cli"
-    "reflector"
-    "kbd"
+  utilities = with pkgs; [
+    bat
+    bottom
+    btop
+    fastfetch
+    fd
+    fzf
+    jq
+    lsd
+    zoxide
+    zellij
+    tmux
+    ranger
+    tree
+    tldr
+    zip
+    unzip
+    file
+    less
+    lynx
+    w3m
+    mpv
+    vlc
+    pstree
+    reptyr
+    smem
+    strace
   ];
 
   # Fonts
-  fonts = resolve [
-    "noto-fonts"
-    "noto-fonts-cjk-sans"
-    "noto-fonts-emoji"
-    "nerd-fonts.space-mono"
-    "nerd-fonts.symbols-only"
-    "nerd-fonts.rubik"
+  fonts = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-emoji
+    nerd-fonts.space-mono
+    nerd-fonts.symbols-only
+    nerd-fonts.rubik
   ];
 
   # External flake packages
@@ -222,7 +220,6 @@ let
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  # Package groups
   packages = {
     inherit
       languages
@@ -232,7 +229,9 @@ let
       desktop
       audio
       gaming
+      emulation
       internet
+      networking
       system
       utilities
       external
@@ -241,7 +240,7 @@ let
 
 in
 {
-  environment.systemPackages = lib.flatten (builtins.attrValues packages);
+  environment.systemPackages = builtins.concatLists (builtins.attrValues packages);
 
   fonts.packages = fonts;
 }
