@@ -1,6 +1,6 @@
 
 format = """
-[](fg:#29201a)$directory[](fg:#29201a bg:#3b2c22)$git_branch$git_status[](fg:#3b2c22 bg:#1e1814)$package$rust$cmake$c$cpp$gradle$java$python[](fg:#1e1814) 
+[](fg:#29201a)$directory[](fg:#29201a bg:#3b2c22)$nix_shell$git_branch$git_status[](fg:#3b2c22 bg:#1e1814)$package$rust$cmake$c$cpp$gradle$java$python[](fg:#1e1814) 
 """
 
 [directory]
