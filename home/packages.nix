@@ -12,7 +12,6 @@ let
     jdk25
     python3
     opam
-    windows.mingw_w64
   ];
 
   # Development tools
