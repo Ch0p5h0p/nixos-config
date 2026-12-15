@@ -118,7 +118,6 @@ let
     firefox
     discord
     vesktop
-    spotify
     tailscale
     proton-vpn
     _1password-gui
