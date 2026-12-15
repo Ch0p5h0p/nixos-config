@@ -45,10 +45,15 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+
+    max-jobs = 2;
+    cores = 4;
+  };
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 

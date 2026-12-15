@@ -5,10 +5,7 @@ let
   # Languages and toolchains
   languages = with pkgs; [
     gcc
-    clang
     rustup
-    jdk11
-    jdk21
     jdk25
     python3
     opam
@@ -23,8 +20,6 @@ let
     evcxr
     nixd
     nixfmt
-    rustfmt
-    rust-analyzer
     clang-tools
     gdb
     gradle

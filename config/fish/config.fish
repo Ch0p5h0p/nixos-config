@@ -76,8 +76,5 @@ starship init fish | source
 test -r '/home/radar77/.opam/opam-init/init.fish' && source '/home/radar77/.opam/opam-init/init.fish' > /dev/null 2> /dev/null; or true
 # END opam configuration
 
-set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /home/radar77/.ghcup/bin $PATH # ghcup-env
-set -gx PATH $(go env GOPATH)/bin $PATH ; 
-
 # uv
 fish_add_path "/home/radar77/.local/bin"

@@ -55,5 +55,7 @@
           }
         ];
       };
+
+      packages.x86_64-linux.vm = self.nixosConfigurations.mars.config.system.build.vm;
     };
 }
