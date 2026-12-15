@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    home-manager = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,9 +37,22 @@
         };
 
         modules = [
-          ./configuration.nix
+          ./system/configuration.nix
           noctalia.nixosModules.default
           noctalia-greeter.nixosModules.default
+
+          inputs.home-manager.nixosModules.home-manager
+
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+
+              extraSpecialArgs = { inherit inputs; };
+
+              users.radar77 = import ./home/home.nix;
+            };
+          }
         ];
       };
     };

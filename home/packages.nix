@@ -1,8 +1,7 @@
+
 { pkgs, inputs, ... }:
 
 let
-  # TODO: Check + fix/remove commented packages
-
   # Languages and toolchains
   languages = with pkgs; [
     gcc
@@ -36,7 +35,6 @@ let
     strace
     ltrace
     lazygit
-    spirv-cross
     sqlite
     gef
   ];
@@ -49,12 +47,11 @@ let
     zed-editor-fhs
   ];
 
-  # Creative applications
+  # Creative
   creative = with pkgs; [
     aseprite
     audacity
     gimp
-    inkscape
     kicad
     krita
     libreoffice
@@ -92,15 +89,9 @@ let
     pavucontrol
     qpwgraph
     easyeffects
-    calf
     cava
     lsp-plugins
     supercollider
-    surge-xt
-    vmpk
-    flite
-    gst_all_1.gst-libav
-    gst_all_1.gst-plugins-bad
   ];
 
   # Gaming
@@ -123,7 +114,7 @@ let
     azahar
   ];
 
-  # Internet and communication
+  # Internet
   internet = with pkgs; [
     firefox
     discord
@@ -142,7 +133,6 @@ let
     dnsmasq
     nmap
     arp-scan
-    dsniff
     wireshark
     termshark
     ethtool
@@ -200,15 +190,6 @@ let
     strace
   ];
 
-  # Fonts
-  fonts = with pkgs; [
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    nerd-fonts.space-mono
-    nerd-fonts.symbols-only
-  ];
-
   # External flake packages
   external = [
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -234,7 +215,6 @@ let
 
 in
 {
-  environment.systemPackages = builtins.concatLists (builtins.attrValues packages);
-
-  fonts.packages = fonts;
+  home.packages = builtins.concatLists (builtins.attrValues packages);
 }
+

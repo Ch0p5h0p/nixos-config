@@ -1,0 +1,15 @@
+themes {
+  coffeehouse-espresso {
+    bg "#29201a" // Surface2
+    fg "#e8dccb" // Text
+    red "#d3a0ae"
+    green "#b9bd98"
+    blue "#91b5cc"
+    yellow "#d4c29f"
+    magenta "#ea76cb" // Pink
+    orange "#ad8574" // Peach
+    cyan "#8dbead" // Sky
+    black "#15110f" // Mantle
+    white "#e8dccb" // Text
+  }
+}

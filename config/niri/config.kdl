@@ -1,0 +1,6 @@
+include "cfg/anim.kdl"
+include "cfg/binds.kdl"
+include "cfg/layout.kdl"
+include "cfg/io.kdl"
+include "cfg/rules.kdl"
+include "cfg/startup.kdl"
