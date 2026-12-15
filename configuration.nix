@@ -14,7 +14,6 @@
     ./cfg/services.nix
     ./cfg/boot.nix
     ./cfg/automation.nix
-    inputs.noctalia-greeter.nixosModules.default
   ];
 
   networking.hostName = "mars";

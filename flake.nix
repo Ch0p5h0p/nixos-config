@@ -34,6 +34,7 @@
         modules = [
           ./configuration.nix
           noctalia.nixosModules.default
+          noctalia-greeter.nixosModules.default
         ];
       };
     };

@@ -1,6 +1,8 @@
 { pkgs, inputs, ... }:
 
 let
+  # TODO: Check + fix/remove commented packages
+
   # Languages and toolchains
   languages = with pkgs; [
     gcc
@@ -11,7 +13,7 @@ let
     jdk25
     python3
     opam
-    mingw_w64
+    windows.mingw_w64
   ];
 
   # Development tools
@@ -34,7 +36,6 @@ let
     strace
     ltrace
     lazygit
-    vineflower
     spirv-cross
     sqlite
     gef
@@ -71,17 +72,16 @@ let
     xwayland-satellite
     wl-clipboard
     brightnessctl
-    qt6ct
+    qt6Packages.qt6ct
     kdePackages.qtstyleplugin-kvantum
     kdePackages.dolphin
     loupe
-    otter-launcher
     quickshell
-    polkit-kde-agent
+    kdePackages.polkit-kde-agent-1
     adwaita-icon-theme
     catppuccin-gtk
     gtk-layer-shell
-    layer-shell-qt
+    kdePackages.layer-shell-qt
     xdg-desktop-portal-gnome
   ];
 
@@ -96,10 +96,9 @@ let
     cava
     lsp-plugins
     supercollider
-    surge-XT
+    surge-xt
     vmpk
     flite
-    rakarrack-plus
     gst_all_1.gst-libav
     gst_all_1.gst-plugins-bad
   ];
@@ -112,10 +111,9 @@ let
     protonup-qt
     olympus
     dusklight
-    deadlock-modmanager
+    deadlock-mod-manager
     r2modman
     pince
-    pico-8
   ];
 
   # Emulation
@@ -132,7 +130,7 @@ let
     vesktop
     spotify
     tailscale
-    protonvpn-gui
+    proton-vpn
     _1password-gui
   ];
 
@@ -150,7 +148,6 @@ let
     ethtool
     iw
     wpa_supplicant
-    ufw
     wget
     speedtest-cli
   ];
@@ -167,12 +164,10 @@ let
     grub2
     os-prober
     zram-generator
-    amd-ucode
     kbd
     man-db
     man-pages
     sudo
-    reflector
   ];
 
   # General utilities
@@ -209,10 +204,9 @@ let
   fonts = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     nerd-fonts.space-mono
     nerd-fonts.symbols-only
-    nerd-fonts.rubik
   ];
 
   # External flake packages
