@@ -52,5 +52,5 @@
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
