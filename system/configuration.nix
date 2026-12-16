@@ -50,9 +50,6 @@
       "nix-command"
       "flakes"
     ];
-
-    max-jobs = 2;
-    cores = 4;
   };
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
